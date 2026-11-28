@@ -1,0 +1,25 @@
+# cloudbase-timer-task-queue — example config.
+# Copy to config.yaml and fill in your own values.
+# Every name and number below is an EXAMPLE, not a recommendation.
+
+queue:
+  # Cloud environment id (example only).
+  env_id: example-env-xxxxxxxx
+  # Collection holding task documents.
+  task_collection: task_queue
+  # Collection holding verification / run records (optional).
+  run_collection: verification_runs
+
+trigger:
+  # Timer interval in seconds (example: 60 = every minute).
+  interval_seconds: 60
+  # A claim older than this (ms) may be reclaimed by the next run.
+  claim_lease_ms: 120000
+
+model:
+  # Model id (example only — use your own).
+  model_id: example-model
+  # Ask the model for a summary no longer than this many characters.
+  summary_cap_chars: 400
+  # Hard timeout for one model call (seconds, example).
+  timeout_seconds: 300
